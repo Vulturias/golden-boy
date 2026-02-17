@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>Golden Boy ✨</title>
+    <link href="assets/fonts.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <script src="xlsx.full.min.js"></script>
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Golden Boy">
+    <style>
+        /* V27 ACID NEON CUTE UI — BALANCED */
+        :root {
+            --text: #1A1A2E;
+            --text-sec: #4A4A5A;
+            --primary: #80DEEA;
+            /* Very pale Cyan (Azure) */
+            /* 25% Paler/Blander Cyan */
+            /* ACID NEON BALANCED PALETTE */
+            --success: #00FF87;
+            --warn: #FFD600;
+            --opt: #EA00FF;
+            --accent: #FF1493;
+            --danger: #FF1744;
+            --radius: 24px;
+            --safe-area-top: env(safe-area-inset-top);
+            --safe-area-bottom: env(safe-area-inset-bottom);
+        }
+
+        body.dark {
+            --text: #EAEEF2;
+            --text-sec: #B0BEC5;
+            --primary: #18FFFF;
+            --success: #69FF97;
+            --warn: #FFEA00;
+            --opt: #E040FB;
+            --accent: #FF4081;
+            --danger: #FF5252;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #F8FAFC;
+            /* Light Background */
+            color: var(--text);
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 400;
+            font-synthesis: none;
+            margin: 0;
+            padding: 0;
+            padding-top: calc(var(--safe-area-top) + 20px);
+            padding-bottom: calc(var(--safe-area-bottom) + 120px);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* CANVAS LAYER */
+        #lavaCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* BACKDROP OVERLAY */
+        #glassOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            pointer-events: none;
+            backdrop-filter: blur(40px);
+            /* Slightly reduced from 50px */
+            -webkit-backdrop-filter: blur(40px);
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 100%);
+        }
+
+        /* GLASS 3D CARD — ENHANCED GLASSMORPHISM */
+        .glass {
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(18px) saturate(1.6);
+            -webkit-backdrop-filter: blur(18px) saturate(1.6);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-top: 1.5px solid rgba(255, 255, 255, 0.7);
+            border-left: 1.5px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.18),
+                0 2px 6px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        body.dark .glass {
+            background: rgba(20, 20, 25, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-top: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-left: 1.5px solid rgba(255, 255, 255, 0.15);
+            box-shadow:
+                0 8px 32px 0 rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            padding: 0 24px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+
+        .brand {
+            font-family: 'Orbitron', 'Baloo 2', cursive;
+            font-size: 5rem;
+            /* Reduced from 6rem (approx -15%) to fit 'Golden Boy' */
+            font-weight: 800;
+            color: var(--primary);
+            -webkit-text-fill-color: var(--primary);
+            filter: drop-shadow(0 4px 12px rgba(0, 229, 255, 0.35));
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        body.dark .brand {
+            color: var(--primary);
+            -webkit-text-fill-color: var(--primary);
+            filter: drop-shadow(0 2px 10px rgba(24, 255, 255, 0.5));
+        }
+
+
+
+        .theme-btn {
+            /* Glass orb */
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(240, 245, 255, 0.5));
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.08),
+                inset 0 2px 4px rgba(255, 255, 255, 0.9),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.05);
+            font-size: 0;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: visible;
+        }
+
+        /* Plus buttons style - White Glass */
+        .action-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-left: auto;
+        }
+
+        /* CSS Sun — Simple Glowing Orb */
+        .theme-btn::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: #FFD600;
+            border-radius: 50%;
+            box-shadow: 0 0 20px 5px rgba(255, 214, 0, 0.6);
+            animation: sunGlow 3s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        .theme-btn::after {
+            display: none;
+        }
+
+        @keyframes sunGlow {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.9;
+                box-shadow: 0 0 15px 4px rgba(255, 214, 0, 0.5);
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+                box-shadow: 0 0 25px 8px rgba(255, 214, 0, 0.7);
+            }
+        }
+
+        /* Dark — Moon */
+        body.dark .theme-btn {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.4),
+                inset 0 2px 3px rgba(255, 255, 255, 0.06),
+                inset 0 -2px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark .theme-btn::before {
+            background: radial-gradient(circle at 65% 35%, transparent 40%, #B0BEC5 42%, #CFD8DC);
+            box-shadow: 0 0 8px 2px rgba(176, 190, 197, 0.3), 0 0 16px 4px rgba(176, 190, 197, 0.1);
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+
+        body.dark .theme-btn::after {
+            border-color: rgba(176, 190, 197, 0.15);
+            animation: sunRaysSpin 15s linear infinite reverse;
+        }
+
+        @keyframes moonGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 8px 2px rgba(176, 190, 197, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 12px 4px rgba(176, 190, 197, 0.45);
+            }
+        }
+
+        .theme-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* V6 Sliding Toggle — wider, centered */
+        .lang-toggle {
+            position: relative;
+            display: flex;
+            background: rgba(0, 0, 0, 0.06);
+            padding: 5px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        body.dark .lang-toggle {
+            background: rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .lang-track {
+            display: flex;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            font-family: 'Quicksand';
+            font-weight: 700;
+            color: var(--text-sec);
+            font-size: 0.72rem;
+            padding: 5px 14px;
+            border-radius: 24px;
+            transition: color 0.3s;
+            z-index: 2;
+            cursor: pointer;
+            opacity: 0.6;
+            text-align: center;
+            min-width: 38px;
+        }
+
+        .lang-btn.active {
+            color: white;
+            opacity: 1;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Sliding pill — uses site primary acid blue */
+        .lang-pill {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            height: calc(100% - 10px);
+            width: calc(50% - 5px);
+            background: linear-gradient(145deg, var(--primary), color-mix(in srgb, var(--primary) 80%, #000));
+            border-radius: 22px;
+            box-shadow:
+                0 4px 12px rgba(0, 229, 255, 0.35),
+                inset 0 2px 4px rgba(255, 255, 255, 0.3),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.12);
+            transition: left 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            z-index: 1;
+            will-change: left;
+        }
+
+        body.dark .lang-pill {
+            box-shadow:
+                0 4px 14px rgba(24, 255, 255, 0.25),
+                inset 0 2px 3px rgba(255, 255, 255, 0.12),
+                inset 0 -2px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* STATS - NUMBER CENTERED, TITLE TOP */
+        .stats-grid {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            align-items: stretch;
+            justify-content: space-between;
+        }
+
+        .stat-card {
+            padding: 16px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 140px;
+            flex: 1;
+            cursor: pointer;
+            background: rgba(77, 208, 225, 0.4);
+            /* Very transparent glass 40% */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(77, 208, 225, 0.1);
+            border-radius: 20px;
+            min-height: 160px;
+            /* Equal Height */
+            will-change: transform;
+            /* Opt */
+        }
+
+        body.dark .stat-card {
+            background: rgba(0, 96, 100, 0.6);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card.spent {
+            flex: 1;
+        }
+
+        .stat-card .label {
+            font-family: 'Orbitron', sans-serif;
+            /* Futuristic/Tech/Cute */
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+            margin-bottom: auto;
+            /* Push to top */
+            margin-top: 10px;
+        }
+
+        .stat-card .val {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.55rem;
+            /* Reduced -10% from 1.7rem */
+            font-weight: 800;
+            line-height: 1;
+            color: #FFFFFF;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            flex: 0;
+            /* Don't flex grow, just sit there */
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mini infographic under progress */
+        .stat-detail {
+            width: 100%;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            line-height: 1.6;
+            margin-top: auto;
+            /* Push to bottom */
+            padding-bottom: 12px;
+            /* Center better */
+        }
+
+        .stat-detail .detail-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            /* Wide gap */
+        }
+
+        /* Paler detail colors (Pastel) */
+        .stat-detail .pri-ess {
+            color: #B9F6CA;
+        }
+
+        /* Pale Green */
+        .stat-detail .pri-rec {
+            color: #FFF59D;
+        }
+
+        /* Pale Yellow */
+        .stat-detail .pri-opt {
+            color: #F8BBD0;
+        }
+
+        /* Pale Pink */
+
+        .stat-detail .detail-total {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.95);
+            opacity: 0.6;
+            margin-bottom: 3px;
+        }
+
+        .stat-detail .detail-bar {
+            width: 80%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 3px;
+            margin: 0 auto 3px;
+            overflow: hidden;
+        }
+
+        .stat-detail .detail-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+
+        .stat-detail .pri-ess {
+            color: #E0F2F1;
+        }
+
+        .stat-detail .pri-rec {
+            color: #FFFDE7;
+        }
+
+        .stat-detail .pri-opt {
+            color: #FCE4EC;
+        }
+
+        .stat-card.saved .val {
+            color: #FFFFFF;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .stat-card.prog .val {
+            color: #FFFFFF;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .stat-card.spent .val {
+            color: #FFFFFF;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* SEARCH */
+        .search-box {
+            margin-bottom: 24px;
+        }
+
+        .search-input {
+            width: 60%;
+            margin: 0 auto;
+            display: block;
+            padding: 10px 16px 10px 36px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            outline: none;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .pill {
+            padding: 10px 18px;
+            border-radius: 18px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+            max-width: 120px;
+            transition: transform 0.2s;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.45);
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+        }
+
+        #filAll {
+            font-size: 0.8rem;
+            padding: 10px 18px;
+        }
+
+        /* Category sub-pills: smaller font to fit text */
+        #filEss,
+        #filRec,
+        #filOpt {
+            font-size: 0.68rem;
+            padding: 10px 10px;
+            letter-spacing: 0.01em;
+        }
+
+        .pill:hover,
+        .pill.active {
+            transform: scale(1.05);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #filAll.active {
+            background: var(--primary);
+        }
+
+        #filEss.active {
+            background: var(--success);
+        }
+
+        #filRec.active {
+            background: var(--warn);
+        }
+
+        #filOpt.active {
+            background: var(--opt);
+        }
+
+
+        /* LIST */
+        .cat-group {
+            margin-bottom: 30px;
+        }
+
+        .cat-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .cat-header {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            cursor: pointer;
+            flex: 1;
+            min-width: 0;
+            gap: 8px;
+        }
+
+        .cat-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            opacity: 0.8;
+        }
+
+        .cat-left {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cat-chevron {
+            font-size: 1.1rem;
+            color: var(--primary);
+            opacity: 0.7;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: auto;
+            padding-left: 8px;
+        }
+
+        .cat-group.collapsed .cat-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .cat-items {
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+
+        .cat-items.hidden {
+            display: none;
+        }
+
+        .cat-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-sec);
+            letter-spacing: 0.04em;
+            opacity: 1;
+        }
+
+        .cat-badge {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--text-sec);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 10px;
+            letter-spacing: 0.02em;
+        }
+
+        .action-btn {
+            font-size: 1.2rem;
+            color: var(--primary);
+            background: rgba(0, 229, 255, 0.08);
+            border: 1.5px solid rgba(0, 229, 255, 0.25);
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 700;
+            transition: all 0.2s;
+            line-height: 1;
+            padding: 0;
+        }
+
+        .action-btn:hover {
+            background: rgba(0, 229, 255, 0.2);
+        }
+
+        /* GRID ITEMS - HORIZONTAL MODE */
+        .cat-items {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 12px;
+        }
+
+        .cat-items.hidden {
+            display: none;
+        }
+
+        .item-card {
+            width: 100%;
+            padding: 0;
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            min-height: 56px;
+            /* Comfortable strip height */
+            overflow: hidden;
+            transition: all 0.2s ease-out;
+            contain: content;
+            will-change: height;
+
+            /* GLASS & BORDER STRIP — ENHANCED */
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(18px) saturate(1.6);
+            -webkit-backdrop-filter: blur(18px) saturate(1.6);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 12px;
+            border-left: 8px solid rgba(0, 0, 0, 0.08);
+            /* Default Strip — thicker for visibility */
+
+            /* SHADOWS - GLASS DEPTH */
+            box-shadow:
+                0 4px 16px -2px rgba(0, 0, 0, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+        }
+
+        body.dark .item-card {
+            background: rgba(20, 20, 25, 0.4);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow:
+                0 4px 16px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        .item-card.expanded {
+            flex-direction: column;
+            /* Stack when open */
+            align-items: stretch;
+            height: auto;
+            z-index: 10;
+            box-shadow:
+                0 12px 40px -4px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.35);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        body.dark .item-card.expanded {
+            background: rgba(25, 25, 30, 0.6);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Priority Colors */
+        .item-card.p-essential {
+            border-left-color: var(--success);
+        }
+
+        .item-card.p-recommended {
+            border-left-color: var(--warn);
+        }
+
+        .item-card.p-optional {
+            border-left-color: var(--opt);
+        }
+
+        /* BOUGHT STATE */
+        .item-card.bought {
+            opacity: 0.75;
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: none;
+        }
+
+        /* HIDE OLD BADGE */
+        .priority-badge {
+            display: none !important;
+        }
+
+        /* PRIORITY BADGE - PALE / BLEKLO */
+        .priority-badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 6px 14px;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            color: white;
+            white-space: nowrap;
+            z-index: 2;
+            /* V3 GEM EFFECT */
+            box-shadow:
+                0 4px 6px rgba(0, 0, 0, 0.2),
+                inset 2px -2px 4px rgba(0, 0, 0, 0.1),
+                inset -2px 2px 4px rgba(255, 255, 255, 0.4);
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.05));
+        }
+
+        .bg-essential {
+            background: var(--success);
+        }
+
+        .bg-recommended {
+            background: var(--warn);
+        }
+
+        .bg-optional {
+            background: var(--opt);
+        }
+
+        /* MAIN ROW CONTENT */
+        .item-main {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            padding: 10px 36px 10px 16px;
+            /* Symmetric: 16px left (matches border-left gap) */
+            width: 100%;
+            margin-top: 0;
+        }
+
+        .item-card.expanded .item-main {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* CHECKBOX */
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            border: 2px solid rgba(100, 116, 139, 0.35);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .checkbox.checked {
+            background: var(--success);
+            border-color: var(--success);
+            box-shadow: 0 2px 8px rgba(0, 230, 118, 0.4);
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        /* TEXT INFO — STACKED: name on top, qty below */
+        .item-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .item-card.expanded .item-info {
+            gap: 4px;
+        }
+
+        .item-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            /* Slightly smaller again */
+            color: #3A3A50;
+            white-space: normal;
+            overflow: visible;
+            text-overflow: unset;
+            margin: 0;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        body.dark .item-name {
+            color: #D0D4DA;
+        }
+
+        .item-card.expanded .item-name {
+            white-space: normal;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .item-meta {
+            display: flex;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-sec);
+            opacity: 0.6;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .expand-btn {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-sec);
+            opacity: 0.3;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 0;
+            width: 14px;
+            height: 14px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Minimalist thin chevron */
+        .expand-btn::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 6px;
+            border-right: 1.5px solid currentColor;
+            border-bottom: 1.5px solid currentColor;
+            transform: rotate(45deg);
+            margin-top: -3px;
+            transition: transform 0.25s ease;
+        }
+
+        .expand-btn:hover {
+            opacity: 0.8;
+        }
+
+        .expand-btn.open {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .expand-btn.open::before {
+            transform: rotate(-135deg);
+            margin-top: 3px;
+        }
+
+        .item-card.expanded .expand-btn {
+            top: 14px;
+            right: 12px;
+            transform: none;
+        }
+
+        /* DETAILS — expanded interior */
+        .details {
+            margin-top: 0;
+            padding: 16px 20px 20px;
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.3s forwards;
+        }
+
+        .item-card.expanded .details {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 0;
+        }
+
+        /* Free + Price on one compact row */
+        .inputs-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .inputs-row .input-group {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        /* Gift icon — celebration bounce on check */
+        .gift-icon {
+            font-size: 1.6rem;
+            margin-left: auto;
+            opacity: 0.15;
+            transition: 0.3s;
+            display: inline-block;
+            position: relative;
+        }
+
+        .input-group:has(input[type="checkbox"]:checked) .gift-icon {
+            opacity: 1;
+            animation: giftCelebrate 0.8s ease-in-out;
+        }
+
+        @keyframes giftCelebrate {
+            0% {
+                transform: scale(1) rotate(0);
+            }
+
+            15% {
+                transform: scale(1.3) rotate(-12deg);
+            }
+
+            30% {
+                transform: scale(1.35) rotate(10deg);
+            }
+
+            45% {
+                transform: scale(1.25) rotate(-8deg);
+            }
+
+            60% {
+                transform: scale(1.15) rotate(5deg);
+            }
+
+            75% {
+                transform: scale(1.08) rotate(-2deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        /* Price group — input then separator then lion */
+        .price-group {
+            flex-direction: row;
+            justify-content: flex-start;
+        }
+
+        .price-sep {
+            width: 1px;
+            height: 18px;
+            background: rgba(0, 0, 0, 0.12);
+            margin: 0 8px;
+            flex-shrink: 0;
+        }
+
+        /* Lion container with tear + wobble animation */
+        .lion-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            line-height: 1;
+            position: relative;
+            display: inline-block;
+        }
+
+        .price-group.has-price .lion-icon {
+            animation: lionSob 1s ease-in-out infinite;
+        }
+
+        @keyframes lionSob {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0);
+            }
+
+            25% {
+                transform: scale(1.05) rotate(-3deg);
+            }
+
+            50% {
+                transform: scale(0.95) rotate(3deg);
+            }
+
+            75% {
+                transform: scale(1.02) rotate(-2deg);
+            }
+        }
+
+        /* Tear drops — CSS-drawn blue drops from face center */
+        .price-group.has-price .lion-icon::before,
+        .price-group.has-price .lion-icon::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 6px;
+            background: #42A5F5;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: tearFall 0.8s ease-in infinite;
+            opacity: 0;
+            pointer-events: none;
+            left: 50%;
+        }
+
+        .price-group.has-price .lion-icon::before {
+            top: 10px;
+            margin-left: -5px;
+            animation-delay: 0s;
+        }
+
+        .price-group.has-price .lion-icon::after {
+            top: 10px;
+            margin-left: 1px;
+            animation-delay: 0.35s;
+        }
+
+        @keyframes tearFall {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+
+            15% {
+                opacity: 1;
+                transform: translateY(3px) scale(1.1);
+            }
+
+            40% {
+                opacity: 0.9;
+                transform: translateY(10px) scale(1) translateX(-2px);
+            }
+
+            70% {
+                opacity: 0.5;
+                transform: translateY(20px) scale(0.8) translateX(2px);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(28px) scale(0.3);
+            }
+        }
+
+        .input-group {
+            background: rgba(0, 0, 0, 0.03);
+            padding: 10px 14px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        /* Style the native free/gift checkbox to match our custom checkbox */
+        .input-group input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid rgba(100, 116, 139, 0.35);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .input-group input[type="checkbox"]:checked {
+            background: var(--success);
+            border-color: var(--success);
+            box-shadow: 0 2px 8px rgba(0, 255, 135, 0.3);
+        }
+
+        .input-group input[type="checkbox"]:checked::after {
+            content: '\2713';
+            color: white;
+            font-weight: 700;
+            font-size: 11px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .input-group input[type="text"],
+        .input-group input[type="number"] {
+            border: none;
+            background: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            width: 100%;
+            outline: none;
+        }
+
+        /* Hide number input spinners */
+        .input-group input[type="number"]::-webkit-inner-spin-button,
+        .input-group input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .input-group input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* Note textarea — auto-expanding */
+        .input-group textarea {
+            border: none;
+            background: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            width: 100%;
+            outline: none;
+            resize: none;
+            overflow: hidden;
+            min-height: 24px;
+            line-height: 1.4;
+            padding: 0;
+        }
+
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: var(--text-sec);
+            opacity: 0.5;
+        }
+
+        .input-group span {
+            font-size: 0.85rem;
+            color: var(--text-sec);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .del-btn {
+            color: var(--danger);
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 23, 68, 0.3);
+            background: rgba(255, 23, 68, 0.05);
+            padding: 8px 16px;
+            border-radius: 10px;
+            align-self: flex-end;
+            opacity: 0.8;
+            margin-top: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .del-btn:hover {
+            background: rgba(255, 23, 68, 0.1);
+            opacity: 1;
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 229, 255, 0.2);
+            color: var(--primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.2);
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0.85;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .fab:hover {
+            opacity: 1;
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        /* FOOTER */
+        .footer-actions {
+            margin-top: 80px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center;
+            padding-bottom: 40px;
+        }
+
+        .act-btn {
+            padding: 16px 24px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.5);
+            font-weight: 800;
+            color: var(--text-sec);
+            text-decoration: none;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            width: 300px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            max-height: 80vh;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 24px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        body.dark .modal-content {
+            background: rgba(30, 30, 30, 0.85);
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+
+        .modal-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* FLOATING DECORATIVE BUBBLES */
+        .floating-bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.5), rgba(66, 165, 245, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            animation: floatBubble linear infinite;
+        }
+
+        .bubble:nth-child(1) {
+            width: 20px;
+            height: 20px;
+            left: 10%;
+            animation-duration: 18s;
+            animation-delay: 0s;
+        }
+
+        .bubble:nth-child(2) {
+            width: 14px;
+            height: 14px;
+            left: 30%;
+            animation-duration: 22s;
+            animation-delay: 3s;
+        }
+
+        .bubble:nth-child(3) {
+            width: 28px;
+            height: 28px;
+            left: 55%;
+            animation-duration: 25s;
+            animation-delay: 1s;
+        }
+
+        .bubble:nth-child(4) {
+            width: 10px;
+            height: 10px;
+            left: 75%;
+            animation-duration: 16s;
+            animation-delay: 5s;
+        }
+
+        .bubble:nth-child(5) {
+            width: 22px;
+            height: 22px;
+            left: 88%;
+            animation-duration: 20s;
+            animation-delay: 2s;
+        }
+
+        .bubble:nth-child(6) {
+            width: 16px;
+            height: 16px;
+            left: 42%;
+            animation-duration: 24s;
+            animation-delay: 7s;
+        }
+
+        @keyframes floatBubble {
+            0% {
+                transform: translateY(105vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========= MOBILE RESPONSIVE ========= */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 40px;
+                /* 3x padding (User asked 2x of 10-20, so 30-40) */
+            }
+
+            .header {
+                padding: 10px 12px;
+            }
+
+            .brand {
+                font-family: 'Baloo 2', cursive;
+                font-size: 4rem;
+            }
+
+            .theme-btn {
+                width: 34px;
+                height: 34px;
+            }
+
+            .theme-btn::before {
+                width: 14px;
+                height: 14px;
+            }
+
+            .theme-btn::after {
+                width: 24px;
+                height: 24px;
+            }
+
+            /* Stats stacked vertically */
+            .stats-grid {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .stat-card {
+                min-height: 80px;
+                padding: 14px 16px;
+            }
+
+            .stat-card .val {
+                font-size: 2rem;
+                /* Mobile Adjust */
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+            }
+
+            .stat-card.spent {
+                order: -2;
+            }
+
+            .stat-card.prog {
+                order: -1;
+            }
+
+            .stat-card.saved {
+                order: 0;
+            }
+
+            /* Glass optimization — reduce blur on mobile */
+            .glass {
+                backdrop-filter: blur(8px) saturate(1.3);
+                -webkit-backdrop-filter: blur(8px) saturate(1.3);
+            }
+
+            #glassOverlay {
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                background: rgba(248, 250, 252, 0.3);
+            }
+
+            .search input {
+                font-size: 0.95rem;
+                padding: 10px 14px;
+            }
+
+            .filters {
+                gap: 6px;
+            }
+
+            .pill {
+                padding: 10px 6px;
+                font-size: 0.78rem;
+            }
+
+            #filEss,
+            #filRec,
+            #filOpt {
+                font-size: 0.8rem;
+                padding: 10px 8px;
+            }
+
+            #filAll {
+                font-size: 1.2rem;
+                padding: 12px 24px;
+            }
+
+            .cat-header {
+                padding: 14px 14px;
+            }
+
+            .cat-title {
+                font-size: 1.4rem;
+            }
+
+            .cat-icon {
+                font-size: 1.2rem;
+            }
+
+            .item-card {
+                min-height: 80px;
+                height: auto;
+                border-radius: 10px;
+            }
+
+            .item-main {
+                padding: 8px 30px 8px 10px;
+                gap: 8px;
+            }
+
+            .item-name {
+                font-size: 0.9rem;
+            }
+
+            .item-meta {
+                font-size: 0.7rem;
+            }
+
+            .expand-btn {
+                right: 6px;
+            }
+
+            .details {
+                padding: 12px 14px 16px;
+            }
+
+            .inputs-row {
+                flex-direction: column;
+            }
+
+            .input-group {
+                padding: 8px 12px;
+                border-radius: 12px;
+            }
+
+            .fab {
+                width: 52px;
+                height: 52px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 14px;
+                border-radius: 16px;
+            }
+
+            .act-btn {
+                width: 100%;
+                max-width: 280px;
+                padding: 12px 18px;
+            }
+
+            .lang-btn {
+                padding: 5px 14px;
+                font-size: 0.7rem;
+                min-width: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="lavaCanvas"></canvas>
+    <div id="glassOverlay"></div>
+    <div class="floating-bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="brand">✨ Golden Boy</div>
+            <div class="controls">
+                <button class="theme-btn" onclick="toggleTheme()" id="themeBtn"></button>
+                <div class="lang-toggle" onclick="toggleLang()">
+                    <div class="lang-pill" id="langPill"></div>
+                    <div class="lang-track">
+                        <button class="lang-btn active" id="btnRu"
+                            onclick="event.stopPropagation(); setLang('ru')">RU</button>
+                        <button class="lang-btn" id="btnRo" onclick="event.stopPropagation(); setLang('ro')">RO</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-card glass saved" onclick="showStats('saved')">
+                <div class="label" id="lblSaved">SAVED</div>
+                <div class="val" id="valSaved">0</div>
+            </div>
+            <div class="stat-card glass prog" onclick="showStats('prog')">
+                <div class="label" id="lblProgress">PROG</div>
+                <div class="val" id="valProgress">0%</div>
+                <div class="stat-detail" id="statDetail"></div>
+            </div>
+            <div class="stat-card glass spent" onclick="showStats('spent')">
+                <div class="label" id="lblSpent">SPENT</div>
+                <div class="val" id="valSpent">0</div>
+            </div>
+        </div>
+        <!-- SEARCH -->
+        <div class="search-box" style="position:relative">
+            <svg style="position:absolute;left:calc(20% + 12px);top:50%;transform:translateY(-50%);width:16px;height:16px;opacity:0.4;pointer-events:none"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="10.5" cy="10.5" r="7.5" />
+                <line x1="21" y1="21" x2="15.8" y2="15.8" />
+            </svg>
+            <input type="text" class="search-input" id="search" placeholder="" oninput="onSearch()">
+        </div>
+        <!-- FILTERS -->
+        <div class="filters">
+            <button class="pill active" onclick="setFilter('all', this)" id="filAll">TOATE</button>
+            <button class="pill" onclick="setFilter('essential', this)" id="filEss">IMPORTANT</button>
+            <button class="pill" onclick="setFilter('recommended', this)" id="filRec">RECOMANDAT</button>
+            <button class="pill" onclick="setFilter('optional', this)" id="filOpt">OPȚIONAL</button>
+        </div>
+        <!-- LIST -->
+        <div id="list"></div>
+        <!-- FOOTER -->
+        <div class="footer-actions">
+            <button class="act-btn" onclick="addCustomCat()">➕ New Category</button>
+            <button class="act-btn" onclick="showTrash()">🗑 Trash Bin</button>
+            <a class="act-btn" onclick="exportData()">💾 Export Excel</a>
+        </div>
+    </div>
+    <div class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</div>
+    <div id="appModal" class="modal">
+        <div class="modal-content glass"><span class="close-modal" onclick="closeModal()">✕</span>
+            <h2 id="mTitle"></h2>
+            <div id="mBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- CHAOTIC LIQUID PHYSICS ENGINE V26 (ORGANIC) ----------
+        const cvs = document.getElementById('lavaCanvas');
+        const ctx = cvs.getContext('2d');
+        let w, h, worldH, blobs = [];
+
+        const CFG = {
+            count: 30,
+            minSpeed: 0.8,
+            maxSpeed: 1.8,
+            time: 0,
+            blurBase: 6,
+            restitution: 0.15,
+            overlapFactor: 0.85,
+            separationSoft: 0.12,
+            highlightOffset: 0.15,
+            highlightScale: 0.6,
+            sortInterval: 30,
+            worldHCheckInterval: 60,
+            wallBounce: 0.85,
+            wallMargin: 0,
+            repulsion: 0.002
+        };
+
+        const isMobile = navigator.maxTouchPoints > 1 || /Android|iPhone|iPad/i.test(navigator.userAgent);
+        if (isMobile) {
+            CFG.count = 15;
+            CFG.blurBase = 3;
+            CFG.sortInterval = 60;
+            CFG.worldHCheckInterval = 120;
+        }
+
+        const vec = {
+            add: (v1, v2) => ({ x: v1.x + v2.x, y: v1.y + v2.y }),
+            sub: (v1, v2) => ({ x: v1.x - v2.x, y: v1.y - v2.y }),
+            mult: (v, s) => ({ x: v.x * s, y: v.y * s }),
+            mag: (v) => Math.sqrt(v.x * v.x + v.y * v.y),
+            norm: (v) => { let m = Math.sqrt(v.x * v.x + v.y * v.y); return m === 0 ? { x: 0, y: 0 } : { x: v.x / m, y: v.y / m }; },
+            dot: (v1, v2) => v1.x * v2.x + v1.y * v2.y,
+            dist: (v1, v2) => Math.sqrt((v1.x - v2.x) ** 2 + (v1.y - v2.y) ** 2)
+        };
+
+        class LiquidBlob {
+            constructor(id) {
+                this.id = id;
+                this.init();
+            }
+
+            init() {
+                this.z = Math.random();
+                let seed = Math.random();
+                let baseR;
+                if (seed > 0.93) baseR = 60 + Math.random() * 20; /* Tiny blobs (was 80-120) */
+                else if (seed > 0.7) baseR = 40 + Math.random() * 20;
+                else if (seed > 0.3) baseR = 20 + Math.random() * 15;
+                else baseR = 8 + Math.random() * 8;
+
+                this.radius = baseR;
+                this.mass = this.radius * this.radius;
+
+                this.pos = { x: this.radius + Math.random() * (w - this.radius * 2), y: Math.random() * h };
+
+                this.targetSpeed = CFG.minSpeed + Math.random() * (CFG.maxSpeed - CFG.minSpeed);
+                let angle = Math.random() * Math.PI * 2;
+                this.vel = { x: Math.cos(angle) * this.targetSpeed, y: Math.sin(angle) * this.targetSpeed };
+
+                this.zTarget = Math.random();
+                this.zChangeTimer = 100 + Math.random() * 200;
+
+                // Unique hue per blob — golden angle distribution (no repeats)
+                this.hue = (this.id * 137.508) % 360;
+                this.sat = 95;
+                this.light = 65 + Math.random() * 20;
+
+                this.points = [];
+                this.numPoints = 8 + Math.floor(this.radius / 10);
+                for (let i = 0; i < this.numPoints; i++) {
+                    this.points.push({
+                        angle: (Math.PI * 2 * i) / this.numPoints,
+                        rOffset: 0,
+                        speed: 0.02 + Math.random() * 0.03,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            update(scrollY) {
+                const time = CFG.time;
+                for (let i = 0, len = this.points.length; i < len; i++) {
+                    const p = this.points[i];
+                    p.rOffset = Math.sin(time * p.speed + p.phase) * (this.radius * CFG.highlightOffset);
+                }
+
+                const r = this.radius * 0.5;
+
+                // X walls
+                if (this.pos.x - r < 0) {
+                    this.pos.x = r;
+                    this.vel.x = Math.abs(this.vel.x) * CFG.wallBounce;
+                }
+                if (this.pos.x + r > w) {
+                    this.pos.x = w - r;
+                    this.vel.x = -Math.abs(this.vel.x) * CFG.wallBounce;
+                }
+
+                // Y walls — tight viewport bounds
+                if (this.pos.y - r < scrollY) {
+                    this.pos.y = scrollY + r;
+                    this.vel.y = Math.abs(this.vel.y) * CFG.wallBounce;
+                }
+                if (this.pos.y + r > scrollY + h) {
+                    this.pos.y = scrollY + h - r;
+                    this.vel.y = -Math.abs(this.vel.y) * CFG.wallBounce;
+                }
+
+                // Speed regulation
+                const speed = Math.sqrt(this.vel.x * this.vel.x + this.vel.y * this.vel.y);
+                if (speed > 0.001) {
+                    const desired = this.targetSpeed;
+                    const newSpeed = speed + (desired - speed) * 0.03;
+                    const ratio = newSpeed / speed;
+                    this.vel.x *= ratio;
+                    this.vel.y *= ratio;
+                } else {
+                    const angle = Math.random() * Math.PI * 2;
+                    this.vel.x = Math.cos(angle) * this.targetSpeed;
+                    this.vel.y = Math.sin(angle) * this.targetSpeed;
+                }
+
+                this.pos.x += this.vel.x;
+                this.pos.y += this.vel.y;
+
+                // Z-depth oscillation
+                this.zChangeTimer--;
+                if (this.zChangeTimer <= 0) {
+                    this.zTarget = Math.random();
+                    this.zChangeTimer = 100 + Math.random() * 200;
+                }
+                this.z += (this.zTarget - this.z) * 0.02;
+                if (this.z > 1) this.z = 1;
+                if (this.z < 0) this.z = 0;
+            }
+
+            draw(scrollY) {
+                // Optimization: Cull if off-screen
+                const screenY = this.pos.y - scrollY;
+                const buffer = this.radius * 2;
+                if (screenY < -buffer || screenY > h + buffer) return;
+
+                // V3: Sharpness & Blur
+                if (CFG.blurBase > 0) {
+                    let blur = this.z > 0.8 ? CFG.blurBase : (this.z > 0.5 ? CFG.blurBase * 2.5 : CFG.blurBase * 5);
+                    ctx.filter = `blur(${blur}px)`;
+                }
+                let opacity = 0.5 + this.z * 0.5;
+
+                ctx.globalAlpha = opacity;
+                ctx.globalCompositeOperation = 'multiply'; // Blends colors
+
+                // Calculate Points
+                const pts = new Array(this.numPoints);
+                for (let i = 0; i < this.numPoints; i++) {
+                    const p = this.points[i];
+                    const r = this.radius + p.rOffset;
+                    pts[i] = { x: this.pos.x + Math.cos(p.angle) * r, y: screenY + Math.sin(p.angle) * r };
+                }
+
+                // 1. Draw Organic Shape (Quad Midpoint smooth curve)
+                ctx.fillStyle = `hsla(${this.hue}, ${this.sat}%, ${this.light}%, 1)`;
+                ctx.beginPath();
+                const last = pts[this.numPoints - 1];
+                ctx.moveTo((pts[0].x + last.x) * 0.5, (pts[0].y + last.y) * 0.5);
+                for (let i = 0; i < this.numPoints; i++) {
+                    const p1 = pts[i];
+                    const p2 = pts[(i + 1) % this.numPoints];
+                    ctx.quadraticCurveTo(p1.x, p1.y, (p1.x + p2.x) * 0.5, (p1.y + p2.y) * 0.5);
+                }
+                ctx.closePath();
+                ctx.fill();
+
+                // 2. Highlight (3D Glass Effect — smaller inset shape)
+                const hOff = this.radius * CFG.highlightOffset;
+                const hScale = CFG.highlightScale;
+                ctx.fillStyle = 'rgba(255,255,255,0.4)';
+                ctx.beginPath();
+                const ptsH = new Array(this.numPoints);
+                for (let i = 0; i < this.numPoints; i++) {
+                    const p = this.points[i];
+                    const r = this.radius * hScale + p.rOffset * 0.5;
+                    ptsH[i] = { x: this.pos.x - hOff + Math.cos(p.angle) * r, y: screenY - hOff + Math.sin(p.angle) * r };
+                }
+                const lastH = ptsH[this.numPoints - 1];
+                ctx.moveTo((ptsH[0].x + lastH.x) * 0.5, (ptsH[0].y + lastH.y) * 0.5);
+                for (let i = 0; i < this.numPoints; i++) {
+                    const p1 = ptsH[i];
+                    const p2 = ptsH[(i + 1) % this.numPoints];
+                    ctx.quadraticCurveTo(p1.x, p1.y, (p1.x + p2.x) * 0.5, (p1.y + p2.y) * 0.5);
+                }
+                ctx.fill();
+            }
+        }
+
+        function resize() {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            worldH = Math.max(h, document.body.scrollHeight + 100);
+            cvs.width = w;
+            cvs.height = h;
+        }
+
+        // Collision resolution — O(n²/2) proper double-for, independent of array order
+        function resolveCollisions() {
+            const len = blobs.length;
+            const overlap_f = CFG.overlapFactor;
+            const sep = CFG.separationSoft;
+            const rest = CFG.restitution;
+            const rep = CFG.repulsion;
+            for (let i = 0; i < len; i++) {
+                const a = blobs[i];
+                for (let j = i + 1; j < len; j++) {
+                    const b = blobs[j];
+                    const dx = a.pos.x - b.pos.x;
+                    const dy = a.pos.y - b.pos.y;
+                    const distSq = dx * dx + dy * dy;
+                    const minDist = (a.radius + b.radius) * overlap_f;
+
+                    if (distSq < minDist * minDist) {
+                        // Overlap — viscous soft push
+                        const d = Math.sqrt(distSq);
+                        const nx = d === 0 ? 1 : dx / d;
+                        const ny = d === 0 ? 0 : dy / d;
+                        const overlap = minDist - d;
+
+                        const totalMass = a.mass + b.mass;
+                        const ratioA = b.mass / totalMass;
+                        const ratioB = a.mass / totalMass;
+
+                        // Slow rubbery separation
+                        a.pos.x += nx * overlap * ratioA * sep;
+                        a.pos.y += ny * overlap * ratioA * sep;
+                        b.pos.x -= nx * overlap * ratioB * sep;
+                        b.pos.y -= ny * overlap * ratioB * sep;
+
+                        const rvx = a.vel.x - b.vel.x;
+                        const rvy = a.vel.y - b.vel.y;
+                        const dotRN = rvx * nx + rvy * ny;
+
+                        if (dotRN < 0) {
+                            const imp = (2 * dotRN) / totalMass;
+                            a.vel.x -= nx * imp * b.mass * rest;
+                            a.vel.y -= ny * imp * b.mass * rest;
+                            b.vel.x += nx * imp * a.mass * rest;
+                            b.vel.y += ny * imp * a.mass * rest;
+                        }
+                    } else {
+                        // Mutual repulsion — keeps blobs actively moving
+                        const d = Math.sqrt(distSq);
+                        if (d < minDist * 3 && d > 0) {
+                            const force = rep / (d * d) * 1000;
+                            const nx = dx / d;
+                            const ny = dy / d;
+                            a.vel.x += nx * force;
+                            a.vel.y += ny * force;
+                            b.vel.x -= nx * force;
+                            b.vel.y -= ny * force;
+                        }
+                    }
+                }
+            }
+        }
+
+        function loop() {
+            CFG.time++;
+            // Check worldH occasionally
+            if (CFG.time % CFG.worldHCheckInterval === 0) worldH = Math.max(h, document.body.scrollHeight + 100);
+
+            // Reset canvas state cleanly
+            ctx.globalAlpha = 1;
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.filter = 'none';
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = '#F8FAFC';
+            ctx.fillRect(0, 0, w, h);
+
+            // Sort by depth only periodically (z changes very slowly)
+            if (CFG.time % CFG.sortInterval === 0) {
+                blobs.sort((a, b) => a.z - b.z);
+            }
+
+            // Read scrollY once per frame
+            const scrollY = window.scrollY || window.pageYOffset;
+
+            // 1. Resolve collisions (order-independent)
+            resolveCollisions();
+
+            // 2. Update individual blobs
+            for (let i = 0, len = blobs.length; i < len; i++) {
+                blobs[i].update(scrollY);
+            }
+            for (let i = 0, len = blobs.length; i < len; i++) {
+                blobs[i].draw(scrollY);
+            }
+
+            // Reset state after all drawing to prevent leaks
+            ctx.globalAlpha = 1;
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.filter = 'none';
+
+            requestAnimationFrame(throttledLoop);
+        }
+
+        // FPS throttle for mobile
+        let lastFrameTime = 0;
+        const frameInterval = CFG.targetFPS ? (1000 / CFG.targetFPS) : 0;
+
+        function throttledLoop(timestamp) {
+            if (frameInterval > 0) {
+                const elapsed = timestamp - lastFrameTime;
+                if (elapsed < frameInterval) {
+                    requestAnimationFrame(throttledLoop);
+                    return;
+                }
+                lastFrameTime = timestamp - (elapsed % frameInterval);
+            }
+            loop();
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        // Start blobs
+        for (let i = 0; i < CFG.count; i++) blobs.push(new LiquidBlob(i));
+
+        requestAnimationFrame(loop);
+        // ---------- PHYSICS ENGINE END ----------
+
+        const BASE_ITEMS = [
+            { id: 'hm1', category: 'hospital_mom', nameRu: 'Документы (паспорт, полис ОМС, обменная карта, родовой сертификат, направление)', nameRo: 'Documente (pașaport, poliță OMC, carnet de schimb, certificat de naștere, trimitere)', qty: '—', priority: 'essential', isHospital: true },
+            { id: 'hm2', category: 'hospital_mom', nameRu: 'Халат', nameRo: 'Halat', qty: '1 buc', priority: 'essential', isHospital: true },
+            { id: 'hm3', category: 'hospital_mom', nameRu: 'Ночные сорочки на пуговицах', nameRo: 'Cămeși de noapte cu nasturi', qty: '2-3 buc', priority: 'essential', isHospital: true },
+            { id: 'hm4', category: 'hospital_mom', nameRu: 'Бюстгальтер для кормления', nameRo: 'Sutien для alăptare', qty: '2 buc', priority: 'essential', isHospital: true },
+            { id: 'hm5', category: 'hospital_mom', nameRu: 'Послеродовые трусики одноразовые', nameRo: 'Chiloți postnatali de unică folosință', qty: '5-7 buc', priority: 'essential', isHospital: true },
+            { id: 'hm6', category: 'hospital_mom', nameRu: 'Послеродовые прокладки макси', nameRo: 'Absorbante postnatale maxi', qty: '2 pac.', priority: 'essential', isHospital: true },
+            { id: 'hm7', category: 'hospital_mom', nameRu: 'Одноразовые пеленки', nameRo: 'Scutece de unică folosință', qty: '1 pac.', priority: 'essential', isHospital: true },
+            { id: 'hm8', category: 'hospital_mom', nameRu: 'Зубная щетка, паста, мыло, шампунь, расческа, полотенце', nameRo: 'Periuță de dinți, pastă, săpun, șampon, pieptene, prosop', qty: 'câte 1 buc', priority: 'essential', isHospital: true },
+            { id: 'hm9', category: 'hospital_mom', nameRu: 'Крем для сосков', nameRo: 'Cremă pentru mamelon', qty: '1 tub', priority: 'recommended', isHospital: true },
+            { id: 'hm10', category: 'hospital_mom', nameRu: 'Прокладки для груди', nameRo: 'Absorbante pentru sân', qty: '1 pac.', priority: 'recommended', isHospital: true },
+            { id: 'hm11', category: 'hospital_mom', nameRu: 'Компрессионные чулки (при кесаревом и варикозе)', nameRo: 'Ciorapi de compresie (la cezariană și varice)', qty: '1 per.', priority: 'recommended', isHospital: true },
+            { id: 'hm12', category: 'hospital_mom', nameRu: 'Моющиеся тапочки', nameRo: 'Papuci lavabili', qty: '1 per.', priority: 'essential', isHospital: true },
+            { id: 'hm13', category: 'hospital_mom', nameRu: 'Телефон и зарядка', nameRo: 'Telefon și încărcător', qty: '—', priority: 'essential', isHospital: true },
+            { id: 'hm14', category: 'hospital_mom', nameRu: 'Бутылка для воды', nameRo: 'Sticlă pentru apă', qty: '1 buc', priority: 'recommended', isHospital: true },
+            { id: 'hb1', category: 'hospital_baby', nameRu: 'Подгузники для новорожденных (до 5 кг)', nameRo: 'Scutece для новорожденных (până la 5 kg)', qty: '~8 buc/zi', priority: 'essential', isHospital: true },
+            { id: 'hb2', category: 'hospital_baby', nameRu: 'Влажные салфетки без отдушек', nameRo: 'Șervețele umede без отдушек', qty: '1 pac.', priority: 'essential', isHospital: true },
+            { id: 'hb3', category: 'hospital_baby', nameRu: 'Крем под подгузник с цинком', nameRo: 'Cremă sub scutec с цинком', qty: '1 tub', priority: 'essential', isHospital: true },
+            { id: 'hb4', category: 'hospital_baby', nameRu: 'Слипы/распашонки 56 размер', nameRo: 'Salopete/cămășuțe 56 mărime', qty: '3-4 buc', priority: 'essential', isHospital: true },
+            { id: 'hb5', category: 'hospital_baby', nameRu: 'Ползунки 56 размер', nameRo: 'Pantaloni 56 mărime', qty: '3-4 buc', priority: 'essential', isHospital: true },
+            { id: 'hb6', category: 'hospital_baby', nameRu: 'Чепчики тонкие', nameRo: 'Căciulițe subțiri', qty: '2-3 buc', priority: 'essential', isHospital: true },
+            { id: 'hb7', category: 'hospital_baby', nameRu: 'Носочки', nameRo: 'Șosete', qty: '2-3 per.', priority: 'essential', isHospital: true },
+            { id: 'hb8', category: 'hospital_baby', nameRu: 'Антицарапки', nameRo: 'Mănuși anti-zgâriere', qty: '2 per.', priority: 'recommended', isHospital: true },
+            { id: 'hb9', category: 'hospital_baby', nameRu: 'Пеленки хлопковые', nameRo: 'Scutece de bumbac', qty: '3-5 buc', priority: 'recommended', isHospital: true },
+            { id: 'hb10', category: 'hospital_baby', nameRu: 'Полотенце детское', nameRo: 'Prosop pentru copii', qty: '1 buc', priority: 'essential', isHospital: true },
+            { id: 'hb11', category: 'hospital_baby', nameRu: 'Детское мыло/гель для подмывания', nameRo: 'Săpun/gel для spălat', qty: '1 buc', priority: 'essential', isHospital: true },
+            { id: 'hd1', category: 'hospital_discharge', nameRu: 'Конверт или комбинезон по сезону', nameRo: 'Plic sau salopetă de sezon', qty: '1 buc', priority: 'essential', isHospital: true },
+            { id: 'hd2', category: 'hospital_discharge', nameRu: 'Праздничная одежда для мамы (включая обувь)', nameRo: 'Îmbrăcăminte festivă pentru mamă (inclusiv pantofi)', qty: '1 set', priority: 'recommended', isHospital: true },
+            { id: 'hd3', category: 'hospital_discharge', nameRu: 'Комплект одежды для малыша под конверт (слип, шапочка)', nameRo: 'Set de îmbrăcăminte pentru bebeluș sub plic (salopetă, căciulă)', qty: '1 set', priority: 'essential', isHospital: true },
+            { id: 'cl1', category: 'clothes', nameRu: 'Слипы (человечки) 56-62', nameRo: 'Salopete 56-62', qty: '5-7 buc', priority: 'essential', isHospital: false },
+            { id: 'cl2', category: 'clothes', nameRu: 'Боди с коротким рукавом 56-62', nameRo: 'Body cu mânecă scurtă 56-62', qty: '4-5 buc', priority: 'essential', isHospital: false },
+            { id: 'cl3', category: 'clothes', nameRu: 'Боди с длинным рукавом 56-62', nameRo: 'Body cu mânecă lungă 56-62', qty: '4-5 buc', priority: 'essential', isHospital: false },
+            { id: 'cl4', category: 'clothes', nameRu: 'Ползунки 56-62', nameRo: 'Pantaloni 56-62', qty: '4-5 buc', priority: 'essential', isHospital: false },
+            { id: 'cl5', category: 'clothes', nameRu: 'Распашонки 56-62', nameRo: 'Cămășuțe 56-62', qty: '3-4 buc', priority: 'recommended', isHospital: false },
+            { id: 'cl6', category: 'clothes', nameRu: 'Носочки тонкие размер 6-8', nameRo: 'Șosete subțiri mărimea 6-8', qty: '5-7 per.', priority: 'essential', isHospital: false },
+            { id: 'cl7', category: 'clothes', nameRu: 'Носочки теплые размер 6-8', nameRo: 'Șosete calde mărimea 6-8', qty: '3-4 per.', priority: 'essential', isHospital: false },
+            { id: 'cl8', category: 'clothes', nameRu: 'Чепчики тонкие 35-40', nameRo: 'Căciulițe subțiri 35-40', qty: '2-3 buc', priority: 'recommended', isHospital: false },
+            { id: 'cl9', category: 'clothes', nameRu: 'Шапочки теплые 35-40', nameRo: 'Căciuli calde 35-40', qty: '2 buc', priority: 'essential', isHospital: false },
+            { id: 'cl10', category: 'clothes', nameRu: 'Антицарапки', nameRo: 'Mănuși anti-zgâriere', qty: '3-4 per.', priority: 'recommended', isHospital: false },
+            { id: 'cl11', category: 'clothes', nameRu: 'Комбинезон теплый флис 56-62', nameRo: 'Salopetă caldă fleece 56-62', qty: '1-2 buc', priority: 'recommended', isHospital: false },
+            { id: 'cl12', category: 'clothes', nameRu: 'Конверт для прогулок по сезону', nameRo: 'Plic pentru plimbări de sezon', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'sl1', category: 'sleep', nameRu: 'Кроватка', nameRo: 'Pătuț', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'sl2', category: 'sleep', nameRu: 'Матрас жесткий', nameRo: 'Saltea rigidă', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'sl3', category: 'sleep', nameRu: 'Наматрасник непромокаемый', nameRo: 'Protecție impermeabilă для saltea', qty: '1-2 buc', priority: 'essential', isHospital: false },
+            { id: 'sl4', category: 'sleep', nameRu: 'Простыни на резинке', nameRo: 'Cearșafuri cu elastic', qty: '2-3 buc', priority: 'essential', isHospital: false },
+            { id: 'sl5', category: 'sleep', nameRu: 'Одеяло легкое', nameRo: 'Pătură ușoară', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'sl6', category: 'sleep', nameRu: 'Одеяло теплое', nameRo: 'Pătură caldă', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'sl7', category: 'sleep', nameRu: 'Пеленки хлопковые', nameRo: 'Scutece de bumbac', qty: '7-10 buc', priority: 'essential', isHospital: false },
+            { id: 'sl8', category: 'sleep', nameRu: 'Пеленки фланелевые', nameRo: 'Scutece de flanel', qty: '3-5 buc', priority: 'recommended', isHospital: false },
+            { id: 'sl9', category: 'sleep', nameRu: 'Плед', nameRo: 'Pătură decorativă', qty: '1 buc', priority: 'recommended', isHospital: false },
+            { id: 'sl10', category: 'sleep', nameRu: 'Ночник', nameRo: 'Lampă de veghe', qty: '1 buc', priority: 'recommended', isHospital: false },
+            { id: 'fd1', category: 'feeding', nameRu: 'Бутылочки 120-250 мл (если не ГВ)', nameRo: 'Biberoane 120-250 ml (dacă nu alăptare)', qty: '2-4 buc', priority: 'recommended', isHospital: false },
+            { id: 'fd2', category: 'feeding', nameRu: 'Соски к бутылочкам разные потоки', nameRo: 'Tetine pentru biberoane diferite fluxuri', qty: '4-6 buc', priority: 'recommended', isHospital: false },
+            { id: 'fd3', category: 'feeding', nameRu: 'Ершик для бутылочек', nameRo: 'Perie pentru biberoane', qty: '1 buc', priority: 'recommended', isHospital: false },
+            { id: 'fd4', category: 'feeding', nameRu: 'Стерилизатор', nameRo: 'Sterilizator', qty: '1 buc', priority: 'optional', isHospital: false },
+            { id: 'fd5', category: 'feeding', nameRu: 'Пустышки', nameRo: 'Suzete', qty: '2-3 buc', priority: 'optional', isHospital: false },
+            { id: 'fd6', category: 'feeding', nameRu: 'Подушка для кормления', nameRo: 'Pernă pentru alăptare', qty: '1 buc', priority: 'optional', isHospital: false },
+            { id: 'fd7', category: 'feeding', nameRu: 'Слюнявчики (с 2-3 месяцев)', nameRo: 'Bavete (de la 2-3 luni)', qty: '5-7 buc', priority: 'recommended', isHospital: false },
+            { id: 'fd8', category: 'feeding', nameRu: 'Пеленки под кормление', nameRo: 'Scutece sub hrănire', qty: '3-5 buc', priority: 'recommended', isHospital: false },
+            { id: 'hy1', category: 'hygiene', nameRu: 'Подгузники размер 1 (2-5 кг)', nameRo: 'Scutece mărimea 1 (2-5 kg)', qty: '1-2 pac.', priority: 'essential', isHospital: false },
+            { id: 'hy2', category: 'hygiene', nameRu: 'Крем под подгузник', nameRo: 'Cremă sub scutec', qty: '1-2 tuburi', priority: 'essential', isHospital: false },
+            { id: 'hy3', category: 'hygiene', nameRu: 'Влажные салфетки', nameRo: 'Șervețele umede', qty: '2-3 pac.', priority: 'essential', isHospital: false },
+            { id: 'hy4', category: 'hygiene', nameRu: 'Ватные диски', nameRo: 'Discuri de bumbac', qty: '3-4 pac.', priority: 'essential', isHospital: false },
+            { id: 'hy5', category: 'hygiene', nameRu: 'Ватные палочки с ограничителем', nameRo: 'Bețișoare cu limitator', qty: '1 pac.', priority: 'essential', isHospital: false },
+            { id: 'hy6', category: 'hygiene', nameRu: 'Детские ножницы с закругленными концами', nameRo: 'Foarfece pentru copii cu vârfuri rotunjite', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'hy7', category: 'hygiene', nameRu: 'Детский крем/молочко для тела', nameRo: 'Cremă/lapte pentru corp copii', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'hy8', category: 'hygiene', nameRu: 'Масло для массажа', nameRo: 'Ulei pentru masaj', qty: '1 buc', priority: 'recommended', isHospital: false },
+            { id: 'hy9', category: 'hygiene', nameRu: 'Пеленки одноразовые', nameRo: 'Scutece de unică folosință', qty: '1-2 pac.', priority: 'recommended', isHospital: false },
+            { id: 'hy10', category: 'hygiene', nameRu: 'Пеленальный столик/комод', nameRo: 'Masă/comodă de înfășat', qty: '1 buc', priority: 'recommended', isHospital: false },
+            { id: 'hy11', category: 'hygiene', nameRu: 'Пеленальный матрасик', nameRo: 'Saltea de înfășat', qty: '1-2 buc', priority: 'essential', isHospital: false },
+            { id: 'bt1', category: 'bathing', nameRu: 'Ванночка детская', nameRo: 'Cadă pentru copii', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'bt2', category: 'bathing', nameRu: 'Горка/гамак для ванночки', nameRo: 'Suport/hamac pentru cadă', qty: '1 buc', priority: 'recommended', isHospital: false },
+            { id: 'bt3', category: 'bathing', nameRu: 'Термометр для воды', nameRo: 'Termometru pentru apă', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'bt4', category: 'bathing', nameRu: 'Детское мыло/гель', nameRo: 'Săpun/gel для spălat', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'bt5', category: 'bathing', nameRu: 'Детский шампунь', nameRo: 'Șampon pentru copii', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'bt6', category: 'bathing', nameRu: 'Полотенца с уголком', nameRo: 'Prosoape cu glugă', qty: '2-3 buc', priority: 'essential', isHospital: false },
+            { id: 'bt7', category: 'bathing', nameRu: 'Мочалка мягкая', nameRo: 'Burete moale', qty: '1-2 buc', priority: 'recommended', isHospital: false },
+            { id: 'md1', category: 'medicine', nameRu: 'Термометр электронный', nameRo: 'Termometru electronic', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'md2', category: 'medicine', nameRu: 'Перекись водорода 3%', nameRo: 'Apă oxigenată 3%', qty: '1 flacon', priority: 'essential', isHospital: false },
+            { id: 'md3', category: 'medicine', nameRu: 'Зеленка/хлоргексидин', nameRo: 'Zelenka/clorhexidină', qty: '1 flacon', priority: 'essential', isHospital: false },
+            { id: 'md4', category: 'medicine', nameRu: 'Пипетки', nameRo: 'Pipete', qty: '2-3 buc', priority: 'essential', isHospital: false },
+            { id: 'md5', category: 'medicine', nameRu: 'Аспиратор назальный', nameRo: 'Aspirator nazal', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'md6', category: 'medicine', nameRu: 'Газоотводная трубка', nameRo: 'Tub de eliminare a gazelor', qty: '1 buc', priority: 'recommended', isHospital: false },
+            { id: 'md7', category: 'medicine', nameRu: 'Клизма №1', nameRo: 'Clismă №1', qty: '1 buc', priority: 'recommended', isHospital: false },
+            { id: 'md8', category: 'medicine', nameRu: 'Средство от коликов', nameRo: 'Remediu для colici', qty: '1 flacon', priority: 'recommended', isHospital: false },
+            { id: 'md9', category: 'medicine', nameRu: 'Бепантен/Д-пантенол', nameRo: 'Bepanten/D-pantenol', qty: '1 tub', priority: 'essential', isHospital: false },
+            { id: 'wk1', category: 'walks', nameRu: 'Коляска', nameRo: 'Cărucior', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'wk2', category: 'walks', nameRu: 'Матрасик в коляску', nameRo: 'Saltea для cărucior', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'wk3', category: 'walks', nameRu: 'Дождевик', nameRo: 'Husă de ploaie', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'wk4', category: 'walks', nameRu: 'Москитная сетка', nameRo: 'Plasă de țânțari', qty: '1 buc', priority: 'recommended', isHospital: false },
+            { id: 'wk5', category: 'walks', nameRu: 'Сумка для мамы на коляску', nameRo: 'Geantă pentru mamă pe cărucior', qty: '1 buc', priority: 'recommended', isHospital: false },
+            { id: 'sf1', category: 'safety', nameRu: 'Автокресло 0+ (0-13 кг)', nameRo: 'Scaun auto 0+ (0-13 kg)', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'sf2', category: 'safety', nameRu: 'Термометр для комнаты', nameRo: 'Termometru для cameră', qty: '1 buc', priority: 'essential', isHospital: false },
+            { id: 'sf3', category: 'safety', nameRu: 'Увлажнитель воздуха', nameRo: 'Umidificator de aer', qty: '1 buc', priority: 'recommended', isHospital: false },
+            { id: 'ex1', category: 'extras', nameRu: 'Слинг/эргорюкзак', nameRo: 'Eșarfă/rucsac ergonomic', qty: '1 buc', priority: 'optional', isHospital: false },
+            { id: 'ex2', category: 'extras', nameRu: 'Радио/видеоняня', nameRo: 'Baby monitor audio/video', qty: '1 buc', priority: 'optional', isHospital: false },
+            { id: 'ex3', category: 'extras', nameRu: 'Мобиль на кроватку', nameRo: 'Carusel pentru pătuț', qty: '1 buc', priority: 'optional', isHospital: false },
+            { id: 'ex4', category: 'extras', nameRu: 'Шезлонг/качели', nameRo: 'Șezlong/leagăn', qty: '1 buc', priority: 'optional', isHospital: false },
+            { id: 'ex5', category: 'extras', nameRu: 'Весы детские', nameRo: 'Cântar pentru copii', qty: '1 buc', priority: 'optional', isHospital: false },
+            { id: 'ex6', category: 'extras', nameRu: 'Подогреватель для бутылочек', nameRo: 'Încălzitor для biberoane', qty: '1 buc', priority: 'optional', isHospital: false },
+            { id: 'ex7', category: 'extras', nameRu: 'Органайзер на кроватку', nameRo: 'Organizator pentru pătuț', qty: '1 buc', priority: 'optional', isHospital: false },
+            { id: 'hh1', category: 'household', nameRu: 'Порошок детский', nameRo: 'Detergent pentru copii', qty: '1 pac.', priority: 'essential', isHospital: false },
+            { id: 'hh2', category: 'household', nameRu: 'Кондиционер детский', nameRo: 'Balsam pentru copii', qty: '1 pac.', priority: 'recommended', isHospital: false },
+            { id: 'hh3', category: 'household', nameRu: 'Средство для мытья бутылочек', nameRo: 'Detergent для biberoane', qty: '1 flacon', priority: 'recommended', isHospital: false },
+            { id: 'hh4', category: 'household', nameRu: 'Контейнеры для хранения вещей', nameRo: 'Cutii de depozitare', qty: '3-5 buc', priority: 'optional', isHospital: false }
+        ];
+        const T = { ro: { app: 'Golden Boy', sav: 'ECONOMISIT', sp: 'CHELTUIT', pr: 'PROGRES', s: 'Căutare...', all: 'TOATE', ess: 'IMPORTANT', rec: 'RECOMANDAT', opt: 'OPȚIONAL', p: { essential: 'IMPORTANT', recommended: 'RECOMANDAT', optional: 'OPȚIONAL' }, c: { hospital_mom: 'MATERN: MAMĂ', hospital_baby: 'MATERN: BEBE', hospital_discharge: 'EXTERNARE', clothes: 'HAINE', sleep: 'SOMN', feeding: 'HRĂNIRE', hygiene: 'IGIENĂ', bathing: 'BĂIȚĂ', medicine: 'FARMACIE', walks: 'PLIMBĂRI', safety: 'SIGURANȚĂ', extras: 'DIVERSE', household: 'CASNICE' } }, ru: { app: 'Golden Boy', sav: 'СЭКОНОМЛЕНО', sp: 'ПОТРАЧЕНО', pr: 'ПРОГРЕСС', s: 'Найти...', all: 'ВСЕ', ess: 'ВАЖНО', rec: 'ЖЕЛАТЕЛЬНО', opt: 'ОПЦИОНАЛЬНО', p: { essential: 'ВАЖНО', recommended: 'ЖЕЛАТ.', optional: 'ОПЦИОН.' }, c: { hospital_mom: 'РОДДОМ: МАМА', hospital_baby: 'РОДДОМ: МАЛЫШ', hospital_discharge: 'ВЫПИСКА', clothes: 'ОДЕЖДА', sleep: 'СОН', feeding: 'КОРМЛЕНИЕ', hygiene: 'ГИГИЕНА', bathing: 'КУПАНИЕ', medicine: 'АПТЕЧКА', walks: 'ПРОГУЛКИ', safety: 'БЕЗОПАСНОСТЬ', extras: 'РАЗНОЕ', household: 'БЫТОВОЕ' } } };
+
+        let lang = 'ru', filter = 'all', user = {}, customItems = [], customCats = [], saveTimer = null;
+        const K = 'baby_v6', KC = 'baby_v6_custom', KCC = 'baby_v6_cats';
+
+        // Language Logic (V5 Sliding Pill — position-based for precise alignment)
+        function setLang(l) {
+            lang = l;
+            const pill = document.getElementById('langPill');
+            const toggle = pill.parentElement;
+            const btnRu = document.getElementById('btnRu');
+            const btnRo = document.getElementById('btnRo');
+
+            if (lang === 'ru') {
+                pill.style.left = '5px';
+                btnRu.classList.add('active');
+                btnRo.classList.remove('active');
+            } else {
+                // Move pill to cover the RO button: total width - pill width - padding
+                const toggleW = toggle.offsetWidth;
+                const pillW = pill.offsetWidth;
+                pill.style.left = (toggleW - pillW - 5) + 'px';
+                btnRo.classList.add('active');
+                btnRu.classList.remove('active');
+            }
+            render();
+        }
+
+        function toggleLang() {
+            setLang(lang === 'ru' ? 'ro' : 'ru');
+        }
+
+        function init() {
+            try { user = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) { }
+            try { customItems = JSON.parse(localStorage.getItem(KC) || '[]'); } catch (e) { }
+            try { customCats = JSON.parse(localStorage.getItem(KCC) || '[]'); } catch (e) { }
+
+            // Set initial language state for slider
+            setLang(lang);
+            render();
+        }
+
+        function render() {
+            const t = T[lang];
+            document.querySelector('.brand').textContent = t.app;
+            document.getElementById('lblSaved').textContent = t.sav; document.getElementById('lblSpent').textContent = t.sp; document.getElementById('lblProgress').textContent = t.pr;
+            document.getElementById('filAll').textContent = t.all; document.getElementById('filEss').textContent = t.ess; document.getElementById('filRec').textContent = t.rec; document.getElementById('filOpt').textContent = t.opt;
+            document.getElementById('btnRo').className = `lang-btn ${lang === 'ro' ? 'active' : ''}`; document.getElementById('btnRu').className = `lang-btn ${lang === 'ru' ? 'active' : ''}`;
+            /* Theme icon is now CSS-only (::before + ::after) */
+
+            const all = [...BASE_ITEMS, ...customItems]; const q = document.getElementById('search').value.toLowerCase(); const grub = {};
+            all.forEach(i => {
+                if (user[i.id]?.deleted) return;
+                const n = (lang === 'ro' ? (i.nameRo || i.nameRu) : i.nameRu).toLowerCase();
+                if (filter !== 'all' && i.priority !== filter) return;
+                if (q && !n.includes(q)) return;
+                if (!grub[i.category]) grub[i.category] = [];
+                grub[i.category].push(i);
+            });
+
+            const lst = document.getElementById('list'); let html = '';
+            const cats = ['hospital_mom', 'hospital_baby', 'hospital_discharge', 'clothes', 'sleep', 'feeding', 'hygiene', 'bathing', 'medicine', 'walks', 'safety', 'extras', 'household', ...customCats.map(c => c.id)];
+            cats.forEach(c => {
+                if (!grub[c]) return;
+                let cName = t.c[c] || (customCats.find(x => x.id === c) ? (lang === 'ro' ? customCats.find(x => x.id === c).nameRo : customCats.find(x => x.id === c).nameRu) : c);
+                const catBought = grub[c].filter(it => user[it.id]?.bought).length;
+                const catIcons = { hospital_mom: '🏥', hospital_baby: '👶', hospital_discharge: '🎉', clothes: '👕', sleep: '🛏️', feeding: '🍼', hygiene: '🧴', bathing: '🛁', medicine: '💊', walks: '🚶', safety: '🛡️', extras: '🎁', household: '🏠' };
+                const ico = catIcons[c] || '📌';
+                html += `<div class="cat-group"><div class="cat-row"><div class="cat-header glass" onclick="toggleCat(this.closest('.cat-group'))"><span class="cat-icon">${ico}</span><div class="cat-left"><div class="cat-title">${cName}</div><div class="cat-badge glass">${catBought}/${grub[c].length}</div></div><span class="cat-chevron">▾</span></div><button class="action-btn glass" onclick="event.stopPropagation();addCustom('${c}')">+</button></div><div class="cat-items">${grub[c].map(it => card(it)).join('')}</div></div>`;
+            });
+            lst.innerHTML = html;
+            updateStats();
+        }
+
+        // Quantity translation: RO abbreviations → RU
+        function trQty(s) {
+            if (!s) return s;
+            return s.replace(/\bbuc\b/gi, 'шт.')
+                .replace(/\bpac\.?/gi, 'уп.')
+                .replace(/\bper\.?/gi, 'пар.')
+                .replace(/\bset\b/gi, 'компл.')
+                .replace(/\bflacon\b/gi, 'фл.')
+                .replace(/\btub\b/gi, 'тюб.')
+                .replace(/\brol[aă]\b/gi, 'рул.')
+                .replace(/\bcâte\b/gi, 'по');
+        }
+
+        function card(it) {
+            const u = user[it.id] || {};
+            const n = lang === 'ro' ? (it.nameRo || it.nameRu) : it.nameRu;
+            const q = lang === 'ru' ? trQty(it.qty) : it.qty;
+            const t = T[lang];
+            return `<div class="item-card glass p-${it.priority} ${u.bought ? 'bought' : ''} ${u.isFree ? 'is-free' : ''}" id="c-${it.id}">
+<div class="item-main">
+<div class="checkbox ${u.bought ? 'checked' : ''}" onclick="tog('${it.id}')"></div>
+<div class="item-info">
+<div class="item-name">${n}</div>
+<div class="item-meta"><span>${q}</span>${u.price ? `<span>• ${u.price} L</span>` : ''}</div>
+</div>
+</div>
+<div class="details" id="d-${it.id}">
+<div class="inputs">
+<div class="inputs-row">
+<div class="input-group"><input type="checkbox" ${u.isFree ? 'checked' : ''} onchange="setFree('${it.id}',this.checked)"><span>${lang === 'ro' ? 'Gratis/Cadou' : 'Подарок'}</span><span class="gift-icon">🎁</span></div>
+<div class="input-group price-group ${u.price ? 'has-price' : ''}"><input type="number" placeholder="${lang === 'ro' ? 'Preț' : 'Цена'}" value="${u.price || ''}" oninput="setP('${it.id}',this.value); this.closest('.price-group').classList.toggle('has-price', this.value > 0)"><span class="price-sep"></span><span class="lion-icon">🦁</span></div>
+</div>
+<div class="input-group"><span>📝</span><textarea placeholder="${lang === 'ro' ? 'Notă...' : 'Заметка...'}" oninput="setN('${it.id}',this.value); this.style.height='auto'; this.style.height=this.scrollHeight+'px';">${u.note || ''}</textarea></div>
+</div>
+<button class="del-btn" onclick="delItem('${it.id}')">${lang === 'ro' ? 'ȘTERGE' : 'УДАЛИТЬ'}</button>
+</div>
+<button class="expand-btn" onclick="det('${it.id}',this)">▼</button>
+</div>`;
+        }
+
+        function toggleCat(group) {
+            group.classList.toggle('collapsed');
+            const items = group.querySelector('.cat-items');
+            if (items) items.classList.toggle('hidden');
+        }
+
+        function tog(id) { if (!user[id]) user[id] = {}; user[id].bought = !user[id].bought; qSave(); render(); }
+        function setP(id, v) {
+            if (!user[id]) user[id] = {};
+            user[id].price = v;
+            if (v > 0) user[id].bought = true;
+            // Live-update meta price display
+            const card = document.getElementById('c-' + id);
+            if (card) {
+                const meta = card.querySelector('.item-meta');
+                if (meta) {
+                    const item = [...BASE_ITEMS, ...customItems].find(x => x.id === id);
+                    const q = item ? (lang === 'ru' ? trQty(item.qty) : item.qty) : '';
+                    meta.innerHTML = `<span>${q}</span>${v ? `<span>• ${v} L</span>` : ''}`;
+                }
+                // Update bought visual state
+                if (user[id].bought) {
+                    card.classList.add('bought');
+                    const cb = card.querySelector('.checkbox');
+                    if (cb) cb.classList.add('checked');
+                }
+            }
+            qSave(); updateStats();
+        }
+        function setN(id, v) { if (!user[id]) user[id] = {}; user[id].note = v; qSave(); }
+        function setFree(id, v) {
+            if (!user[id]) user[id] = {};
+            user[id].isFree = v;
+            const card = document.getElementById('c-' + id);
+            if (v) { card.classList.add('is-free'); } else { card.classList.remove('is-free'); }
+            qSave();
+            updateStats();
+        }
+        function delItem(id) { if (confirm('Delete?')) { if (!user[id]) user[id] = {}; user[id].deleted = true; qSave(); render(); } }
+        function det(id, b) { document.getElementById('c-' + id).classList.toggle('expanded'); b.classList.toggle('open'); }
+        function qSave() { if (saveTimer) clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { localStorage.setItem(K, JSON.stringify(user)); } catch (e) { console.warn('Save failed:', e); } updateStats(); }, 1000); }
+
+        function updateStats() {
+            let tot = 0, bot = 0, sp = 0, sav = 0;
+            const pri = { essential: { tot: 0, bot: 0 }, recommended: { tot: 0, bot: 0 }, optional: { tot: 0, bot: 0 } };
+            [...BASE_ITEMS, ...customItems].forEach(i => {
+                const u = user[i.id] || {}; if (u.deleted) return;
+                tot++;
+                if (pri[i.priority]) pri[i.priority].tot++;
+                if (u.bought) {
+                    bot++;
+                    if (pri[i.priority]) pri[i.priority].bot++;
+                    const p = parseFloat(u.price) || 0;
+                    if (u.isFree) sav += p; else sp += p;
+                }
+            });
+            document.getElementById('valSaved').textContent = sav;
+            document.getElementById('valSpent').textContent = sp;
+            document.getElementById('valProgress').textContent = (tot ? Math.round(bot / tot * 100) : 0) + '%';
+            // Mini infographic
+            const t = T[lang];
+            const detail = document.getElementById('statDetail');
+            if (detail) {
+                const pct = tot ? Math.round(bot / tot * 100) : 0;
+                detail.innerHTML = `<div class="detail-total">${bot} / ${tot}</div><div class="detail-bar"><div class="detail-bar-fill" style="width:${pct}%"></div></div><div class="detail-row"><span class="pri-ess">●${pri.essential.bot}/${pri.essential.tot}</span><span class="pri-rec">●${pri.recommended.bot}/${pri.recommended.tot}</span><span class="pri-opt">●${pri.optional.bot}/${pri.optional.tot}</span></div>`;
+            }
+        }
+        // Helpers
+        function toggleTheme() { document.body.classList.toggle('dark'); render(); }
+        // setLang() is defined above (L1179) with sliding pill animation — no duplicate here
+        function setFilter(f, e) { filter = f; document.querySelectorAll('.pill').forEach(b => b.classList.remove('active')); e.classList.add('active'); render(); }
+        function onSearch() { render(); }
+        // Modals
+        function showStats(t) { /* Simplified for space: just alert for now or empty modal */ document.getElementById('appModal').style.display = 'flex'; document.getElementById('mTitle').textContent = t.toUpperCase(); }
+        function restoreItem(id) { if (user[id]) { user[id].deleted = false; qSave(); showTrash(); render(); } }
+        function showTrash() { document.getElementById('appModal').style.display = 'flex'; document.getElementById('mTitle').textContent = 'TRASH'; const trashed = [...BASE_ITEMS, ...customItems].filter(i => user[i.id]?.deleted); document.getElementById('mBody').innerHTML = trashed.map(i => `<div class="modal-item"><span>${(lang === 'ro' ? (i.nameRo || i.nameRu) : i.nameRu).replace(/</g, '&lt;')}</span><button data-restore-id="${i.id.replace(/"/g, '&quot;')}">RESTORE</button></div>`).join(''); document.getElementById('mBody').querySelectorAll('[data-restore-id]').forEach(btn => btn.addEventListener('click', () => restoreItem(btn.dataset.restoreId))); }
+        function closeModal() { document.getElementById('appModal').style.display = 'none'; }
+        function addCustom(c) { const n = prompt('Name:'); if (n) { customItems.push({ id: 'c' + Date.now(), category: c, nameRo: n, nameRu: n, qty: '1', priority: 'recommended' }); localStorage.setItem(KC, JSON.stringify(customItems)); render(); } }
+        function addCustomCat() { const n = prompt('Category:'); if (n) { customCats.push({ id: 'cc' + Date.now(), nameRo: n, nameRu: n }); localStorage.setItem(KCC, JSON.stringify(customCats)); render(); } }
+
+        // Visibility API for Performance
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                // Pause animation
+                // Ideally we would cancelAnimationFrame, but since loop() is self-driven via requestAnimationFrame(loop),
+                // we can just set a flag to stop it, and restart on visible.
+                // However, current loop implementation calls requestAnimationFrame at the end.
+                // We'll let it run but throttle heavily? No, better to stop.
+                // Since this needs complex logic adjustment, we'll try to just reload or pause-resume logic if built-in.
+                // Actually, browsers automatically throttle rAF to 1s when hidden. 
+                // But user says it heats up. We will STOP rendering.
+                noRender = true;
+            } else {
+                noRender = false;
+                loop();
+            }
+        });
+        let noRender = false;
+        // Hook into loop
+        const oldLoop = loop;
+        loop = function () {
+            if (noRender) return;
+            // Original loop body logic is complex to copy here.
+            // We will invoke old loop but we need to inject the check.
+            // Wait, loop() is defined inside init? No, layout?
+            // loop() calls requestAnimationFrame(loop).
+            // So if we return, it stops.
+            // When visible, we call loop() to restart.
+            oldLoop();
+        };
+        function exportData() { const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([...BASE_ITEMS, ...customItems].map(i => ({ Name: i.nameRo, Price: user[i.id]?.price || '' }))), "List"); XLSX.writeFile(wb, "BabyList.xlsx"); }
+        init();
+    </script>
+    <script>
+        // Register PWA Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('Service Worker Registered', reg))
+                .catch(err => console.log('SW Registration Failed', err));
+        }
+    </script>
+</body>
+
+</html>
